@@ -47,17 +47,26 @@ async function main() {
 
   // console.log(updatedData);
 
-  const updatedData1 = await prisma.user.updateManyAndReturn({
-    //return updated data only
+  //   const updatedData1 = await prisma.user.updateManyAndReturn({
+  //     //return updated data only
+  //     where: {
+  //       profilePhoto: "https://example.com/images",
+  //     },
+  //     data: {
+  //       profilePhoto: null,
+  //     },
+  //   });
+
+  //   console.log(updatedData1);
+
+  // * deleting data
+  const deletedData = await prisma.user.delete({
     where: {
-      profilePhoto: "https://example.com/images",
-    },
-    data: {
-      profilePhoto: null,
+      id: 1,
     },
   });
 
-  console.log(updatedData1);
+  console.log(deletedData);
 }
 
 main();
