@@ -3,30 +3,61 @@ import { PrismaClient } from "./generated/prisma";
 const prisma = new PrismaClient();
 
 async function main() {
-  //   const result = await prisma.user.create({
-  //     data: {
-  //       name: "Sajmul Hossain",
-  //       email: "sajmulhossain@gmail.com",
-  //     },
-  //   });
+  // const result = await prisma.user.create({
+  //   data: {
+  //     name: "jamil hasan",
+  //     email: "jamil@gmail.com",
+  //     profilePhoto: "https://oikire.com"
+  //   },
+  // });
 
   //   console.log(result);
 
-  //   const users = await prisma.user.findMany({
+  // const users = await prisma.user.findMany();
+  // console.log(users);
+
+  //   const findByUser = await prisma.user.findUniqueOrThrow({
   //     where: {
-  //       // id: 2,
-  //       name: "Sajmul",
+  //       id: 3,
   //     },
   //   });
-  //   console.log(users);
 
-  const findByUser = await prisma.user.findUniqueOrThrow({
+  //   console.log(findByUser);
+
+  // *** data update
+  // const updated = await prisma.user.update({
+  //     where: {
+  //         id: 1,
+  //     },
+  //     data: {
+  //         email: "updatedEmail@gmail.com"
+  //     }
+  // })
+
+  // console.log(updated);
+
+  // const updatedData = await prisma.user.updateMany({ //* return count value
+  //     where: {
+  //         profilePhoto: null
+  //     },
+  //     data: {
+  //         profilePhoto: "https://example.com/images"
+  //     }
+  // })
+
+  // console.log(updatedData);
+
+  const updatedData1 = await prisma.user.updateManyAndReturn({
+    //return updated data only
     where: {
-      id: 3,
+      profilePhoto: "https://example.com/images",
+    },
+    data: {
+      profilePhoto: null,
     },
   });
 
-  console.log(findByUser);
+  console.log(updatedData1);
 }
 
 main();
