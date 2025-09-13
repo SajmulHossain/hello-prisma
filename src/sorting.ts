@@ -40,6 +40,14 @@ const users = await prisma.user.findMany({
     orderBy: {
         id: "asc"
     },
+    where: {
+        // name:"Sajmul Hossain"
+
+        name: {
+            contains: "hossain",
+            mode:"insensitive"
+        }
+    }
 })
 console.log(users);
 
